@@ -1,0 +1,5 @@
+<pages>
+ <page><url>page1</url><links><link>page2</link><link>page3</link></links><content>machine learning and AI are important</content></page>
+ <page><url>page2</url><links><link>page3</link></links><content>deep learning and AI</content></page>
+ <page><url>page3</url><links><link>page1</link></links><content>cooking recipes and food</content></page>
+</pages>

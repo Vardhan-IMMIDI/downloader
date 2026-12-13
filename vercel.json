@@ -1,0 +1,152 @@
+{
+ "framework": null,
+ "buildCommand": "",
+ "outputDirectory": "public",
+ "rewrites": [
+  {
+   "source": "/1",
+   "destination": "/files/exp1.zip"
+  },
+  {
+   "source": "/2",
+   "destination": "/files/exp2.zip"
+  },
+  {
+   "source": "/3",
+   "destination": "/files/exp3.zip"
+  },
+  {
+   "source": "/4",
+   "destination": "/files/exp4.zip"
+  },
+  {
+   "source": "/5",
+   "destination": "/files/exp5.zip"
+  },
+  {
+   "source": "/6",
+   "destination": "/files/exp6.zip"
+  },
+  {
+   "source": "/7",
+   "destination": "/files/exp7.zip"
+  },
+  {
+   "source": "/8",
+   "destination": "/files/exp8.zip"
+  },
+  {
+   "source": "/9",
+   "destination": "/files/exp9.zip"
+  },
+  {
+   "source": "/10",
+   "destination": "/files/exp10.zip"
+  },
+  {
+   "source": "/pdf",
+   "destination": "/manual.pdf"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/1",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"exp1.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/2",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"exp2.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/3",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"exp3.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/4",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"exp4.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/5",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"exp5.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/6",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"exp6.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/7",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"exp7.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/8",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"exp8.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/9",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"exp9.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/10",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"exp10.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/pdf",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"IRS_Lab_Manual.pdf\""
+    }
+   ]
+  }
+ ]
+}
