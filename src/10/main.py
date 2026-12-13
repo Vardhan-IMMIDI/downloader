@@ -1,14 +1,30 @@
-import matplotlib.pyplot as plt
 import networkx as nx
-
-G = nx.DiGraph()  # edge A -> B means paper A cites paper B
-G.add_edges_from([(f"Paper{a}", f"Paper{b}") for a, b in
-    [(1, 2), (1, 3), (2, 3), (3, 4), (4, 2), (5, 1), (5, 4), (6, 1), (6, 5)]])
-scores = nx.pagerank(G, alpha=0.85)
-for paper in sorted(scores):
-    print(f"{paper}: {scores[paper]:.4f}")
+import matplotlib.pyplot as plt
+# Create a directed graph
+G = nx.DiGraph()
+# Add citation relationships (A cites B: edge A → B)
+edges = [
+("Paper1", "Paper2"),
+("Paper1", "Paper3"),
+("Paper2", "Paper3"),
+("Paper3", "Paper4"),
+("Paper4", "Paper2"),
+("Paper5", "Paper1"),
+("Paper5", "Paper4"),
+("Paper6", "Paper1"),
+("Paper6", "Paper5"),
+]
+G.add_edges_from(edges)
+# Compute PageRank
+pagerank_scores = nx.pagerank(G, alpha=0.85)
+# Display PageRank Scores
+print("PageRank Scores for Scholarly Citation Network:")
+for paper, score in pagerank_scores.items():
+    print(f"{paper}: {score:.4f}")
+# Optional: Visualize the graph with PageRank-based node sizes
 plt.figure(figsize=(10, 7))
-nx.draw_networkx(G, node_size=[scores[n] * 5000 for n in G], node_color="lightblue", arrowsize=20)
+node_sizes = [v * 5000 for v in pagerank_scores.values()]
+nx.draw_networkx(G, with_labels=True, node_size=node_sizes, node_color='lightblue',
+arrowsize=20)
 plt.title("Citation Network with PageRank Scores")
-plt.savefig("citation_network.png")
 plt.show()

@@ -1,8 +1,18 @@
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-
-docs = ["cat runs behind rat", "dog runs behind cat", "rat"]  # doc1, doc2, query
-sim = cosine_similarity(TfidfVectorizer().fit_transform(docs))
-print("Similarity Matrix:\n", sim.round(4))
-for name, i, j in [("Doc1 and Doc2", 0, 1), ("Doc1 and Query", 0, 2), ("Doc2 and Query", 1, 2)]:
-    print(f"Similarity between {name}: {sim[i, j]:.4f}")
+def calculate_document_similarity(documents):
+    vectorizer = TfidfVectorizer()
+    tfidf_matrix = vectorizer.fit_transform(documents)
+    similarity_matrix = cosine_similarity(tfidf_matrix)
+    return similarity_matrix
+if __name__ == "__main__":
+    doc1 = "cat runs behind rat"
+    doc2 = "dog runs behind cat"
+    query= "rat"
+    corpus = [doc1, doc2,query]
+    similarity_scores = calculate_document_similarity(corpus)
+    print("Similarity Matrix:")
+    print(similarity_scores)
+    print(f"\nSimilarity between Document 1 and Document 2: {similarity_scores[0, 1]:.4f}")
+    print(f"Similarity between Document 1 and query: {similarity_scores[0, 2]:.4f}")
+    print(f"Similarity between Document 2 and query: {similarity_scores[1, 2]:.4f}")
