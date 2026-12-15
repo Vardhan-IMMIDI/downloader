@@ -1,7 +1,5 @@
-# downs
+# CN lab downloads
 
-`/1`-`/10` download an experiment zip, `/pdf` downloads the manual.
+`/1`-`/16` download an experiment zip, `/pdf` downloads the manual.
 
-Deploy: import this repo at vercel.com/new and click Deploy.
-
-Rebuild after editing `src/` (needs poppler and the packages): `python tools/build.py`, then commit.
+Rebuild after editing `manual.md`: `python tools/build.py`, then commit.

@@ -44,6 +44,30 @@
    "destination": "/files/exp10.zip"
   },
   {
+   "source": "/11",
+   "destination": "/files/exp11.zip"
+  },
+  {
+   "source": "/12",
+   "destination": "/files/exp12.zip"
+  },
+  {
+   "source": "/13",
+   "destination": "/files/exp13.zip"
+  },
+  {
+   "source": "/14",
+   "destination": "/files/exp14.zip"
+  },
+  {
+   "source": "/15",
+   "destination": "/files/exp15.zip"
+  },
+  {
+   "source": "/16",
+   "destination": "/files/exp16.zip"
+  },
+  {
    "source": "/pdf",
    "destination": "/manual.pdf"
   }
@@ -54,7 +78,7 @@
    "headers": [
     {
      "key": "Content-Disposition",
-     "value": "attachment; filename=\"exp1.zip\""
+     "value": "attachment; filename=\"cn_exp1.zip\""
     }
    ]
   },
@@ -63,7 +87,7 @@
    "headers": [
     {
      "key": "Content-Disposition",
-     "value": "attachment; filename=\"exp2.zip\""
+     "value": "attachment; filename=\"cn_exp2.zip\""
     }
    ]
   },
@@ -72,7 +96,7 @@
    "headers": [
     {
      "key": "Content-Disposition",
-     "value": "attachment; filename=\"exp3.zip\""
+     "value": "attachment; filename=\"cn_exp3.zip\""
     }
    ]
   },
@@ -81,7 +105,7 @@
    "headers": [
     {
      "key": "Content-Disposition",
-     "value": "attachment; filename=\"exp4.zip\""
+     "value": "attachment; filename=\"cn_exp4.zip\""
     }
    ]
   },
@@ -90,7 +114,7 @@
    "headers": [
     {
      "key": "Content-Disposition",
-     "value": "attachment; filename=\"exp5.zip\""
+     "value": "attachment; filename=\"cn_exp5.zip\""
     }
    ]
   },
@@ -99,7 +123,7 @@
    "headers": [
     {
      "key": "Content-Disposition",
-     "value": "attachment; filename=\"exp6.zip\""
+     "value": "attachment; filename=\"cn_exp6.zip\""
     }
    ]
   },
@@ -108,7 +132,7 @@
    "headers": [
     {
      "key": "Content-Disposition",
-     "value": "attachment; filename=\"exp7.zip\""
+     "value": "attachment; filename=\"cn_exp7.zip\""
     }
    ]
   },
@@ -117,7 +141,7 @@
    "headers": [
     {
      "key": "Content-Disposition",
-     "value": "attachment; filename=\"exp8.zip\""
+     "value": "attachment; filename=\"cn_exp8.zip\""
     }
    ]
   },
@@ -126,7 +150,7 @@
    "headers": [
     {
      "key": "Content-Disposition",
-     "value": "attachment; filename=\"exp9.zip\""
+     "value": "attachment; filename=\"cn_exp9.zip\""
     }
    ]
   },
@@ -135,7 +159,61 @@
    "headers": [
     {
      "key": "Content-Disposition",
-     "value": "attachment; filename=\"exp10.zip\""
+     "value": "attachment; filename=\"cn_exp10.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/11",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"cn_exp11.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/12",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"cn_exp12.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/13",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"cn_exp13.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/14",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"cn_exp14.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/15",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"cn_exp15.zip\""
+    }
+   ]
+  },
+  {
+   "source": "/16",
+   "headers": [
+    {
+     "key": "Content-Disposition",
+     "value": "attachment; filename=\"cn_exp16.zip\""
     }
    ]
   },
@@ -144,7 +222,7 @@
    "headers": [
     {
      "key": "Content-Disposition",
-     "value": "attachment; filename=\"IRS_Lab_Manual.pdf\""
+     "value": "attachment; filename=\"CN_Lab_Manual.pdf\""
     }
    ]
   }

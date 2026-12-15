@@ -1,62 +1,87 @@
-"""Builds public/files/expN.zip from src/ and public/manual.pdf. Needs poppler (pdftoppm)."""
-import glob, os, pydoc, importlib, shutil, subprocess, sys, tempfile, zipfile
+"""Builds public/ (zips, manual PDF, homepage) from manual.md. Needs pandoc and wkhtmltopdf."""
+import html, os, re, subprocess, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# number: (title, first page, last page, packages, offline, description, conclusion)
+# number: (name, code file names, conclusion)
 EXPS = {
- 1: ("Vector Space Model and Cosine Similarity", 3, 5, "scikit-learn", True, "Documents become TF-IDF vectors; the cosine of the angle between two vectors measures their similarity.", "Documents sharing rarer terms score higher; texts with no common term score 0."),
- 2: ("Stop Word Removal and Stemming", 6, 7, "nltk scikit-learn", True, "Common words are removed and the rest reduced to stems with the Porter stemmer.", "Pre-processing shrinks the vocabulary and merges word forms."),
- 3: ("Inverted Index", 8, 10, "nltk", True, "Each term maps to the documents containing it. The folder holds 50 documents made from Python's built-in help text.", "An inverted index finds the documents for a word without scanning every file."),
- 4: ("Text Classification", 11, 12, "scikit-learn", False, "Compares Naive Bayes, SVM, Max Entropy and Rocchio on 20 Newsgroups.", "TF-IDF with standard classifiers separates the four topics; compare the printed accuracies."),
- 5: ("K-Means Text Clustering", 13, 14, "scikit-learn scipy", False, "Clusters 20 Newsgroups and reports purity, precision, recall and F-measure.", "K-Means recovers much of the topic structure without using labels."),
- 6: ("News Crawler", 15, 17, "requests beautifulsoup4 ddgs", False, "Collects news using DuckDuckGo search, optionally limited to chosen sites.", "Site filters restrict results to trusted sources."),
- 7: ("XML Parsing and Topic-Specific PageRank", 18, 20, "numpy", True, "Builds a web graph from XML and teleports only to pages about the topic.", "Topic-specific teleporting raises the rank of relevant and well-linked pages."),
- 8: ("Matrix Decomposition and LSI", 21, 22, "scikit-learn", False, "Truncated SVD reduces the TF-IDF matrix to 100 latent dimensions.", "LSI gives a compact representation that groups related terms."),
- 9: ("Tweet Mining", 23, 25, "spacy scikit-learn", False, "Filters tweets by date and location, then finds trends and named entities. tweets.csv is made-up sample data, because snscrape no longer works with Twitter/X.", "Term counts show trends; NER finds people, places and organisations."),
- 10: ("PageRank on a Citation Network", 26, 27, "networkx matplotlib scipy", True, "Papers are nodes and citations are edges; PageRank ranks influence.", "Papers cited by other influential papers rank highest."),
+ 1: ("Network Devices and LAN Setup", [], "Studied the network devices and how to connect computers in a LAN."),
+ 2: ("Character and Bit Stuffing", ["character_stuffing", "bit_stuffing"], "Stuffing keeps frame delimiters from being confused with data."),
+ 3: ("Checksum", ["checksum"], "A checksum lets the receiver detect errors in received data."),
+ 4: ("Hamming Code", ["hamming_code"], "Hamming code detects and corrects a single-bit error."),
+ 5: ("Cyclic Redundancy Check (CRC)", ["crc"], "CRC detects transmission errors using polynomial division."),
+ 6: ("Go-Back-N Sliding Window", ["go_back_n"], "Go-Back-N resends from the lost frame onwards."),
+ 7: ("Selective Repeat", ["selective_repeat"], "Selective Repeat resends only the lost frames."),
+ 8: ("Stop and Wait", ["stop_and_wait"], "The sender waits for an acknowledgement before the next frame."),
+ 9: ("Leaky Bucket Congestion Control", ["leaky_bucket"], "The leaky bucket smooths bursty traffic to a steady rate."),
+ 10: ("Dijkstra's Shortest Path", ["dijkstra"], "Dijkstra's algorithm finds the shortest paths from one source."),
+ 11: ("Distance Vector Routing", ["distance_vector"], "Each node builds its routing table from its neighbours' distances."),
+ 12: ("Broadcast Tree", ["broadcast_tree"], "A broadcast tree reaches every host without loops."),
+ 13: ("Wireshark Packet Capture", [], "Wireshark captures, filters and inspects network packets."),
+ 14: ("Simple Nmap Scan", [], "Nmap finds open ports and services on a host."),
+ 15: ("OS Detection with Nmap", [], "Nmap can estimate the operating system and service versions."),
+ 16: ("NS2 Simulator", [], "NS2 simulates networks using Tcl scripts."),
 }
-def make_docs(folder):
-    os.makedirs(folder, exist_ok=True)
-    names = "os re json csv math random string shutil glob pickle logging argparse collections itertools functools datetime calendar time heapq bisect array copy pprint enum textwrap difflib struct codecs zipfile tarfile gzip sqlite3 hashlib hmac secrets io socket ssl select threading queue subprocess signal email html xml urllib http ftplib smtplib uuid decimal".split()
-    for i, name in enumerate(names[:50]):
-        text = pydoc.render_doc(importlib.import_module(name), renderer=pydoc.plaintext)
-        with open(f"{folder}/doc_{i}.txt", "w", encoding="utf-8") as f:
-            f.write(text[:4000])
 
-def parts(mode):
-    text = subprocess.check_output(["pdftotext", mode, f"{ROOT}/public/manual.pdf", "-"], text=True)
-    return text.replace("\f", "").split("Experiment-")[1:]
-TEXT = parts("-layout")
+with open(f"{ROOT}/manual.md", encoding="utf-8") as f:
+    manual = f.read()
+cards = ""
+for section in re.split(r"(?m)^(?=## \d)", manual)[1:]:
+    n = int(re.match(r"## (\d+)", section)[1])
+    name, code_names, conclusion = EXPS[n]
+    lines = section.split("\n")
+    question = re.sub(r"^## \d+[).]\s*", "", lines[0])
+    if n == 1:  # this heading is followed by the two aims
+        question = question
+    elif len(lines) > 1 and lines[1].startswith("### i)"):
+        question += " " + lines[1].lstrip("# ")
+    question = re.sub(r"^AIM:\s*", "", question)
 
-for n, (title, first, last, pkgs, offline, desc, concl) in EXPS.items():
-    with tempfile.TemporaryDirectory() as tmp:
-        out = f"{tmp}/exp{n}"
-        shutil.copytree(f"{ROOT}/src/{n}", out)
-        if n == 3: make_docs(out)
-        os.makedirs(f"{out}/assets")
-        subprocess.run(["pdftoppm", "-jpeg", "-r", "80", "-f", str(first), "-l", str(last),
-                        f"{ROOT}/public/manual.pdf", f"{out}/assets/page"], check=True)
-        pages = "\n".join(f"![Manual page](assets/{os.path.basename(p)})" for p in sorted(glob.glob(f"{out}/assets/*.jpg")))
-        with open(f"{out}/requirements.txt", "w") as f:
-            f.write("\n".join(pkgs.split()) + "\n")
-        theory, rest = TEXT[n - 1].split("Program:", 1)
-        theory = "\n".join(l.strip() + "  " for l in ("Experiment-" + theory).split("\n"))
-        manual_out = "\n".join(l.strip() for l in rest.split("Output:", 1)[1].split("\n")).strip()
-        code = open(f"{out}/main.py", encoding="utf-8").read()
-        extra = "python -m spacy download en_core_web_sm\n" if n == 9 else ""
-        changed = {1: "Code unchanged apart from indentation. It gives 0.5000 for Document 1 and query, not the manual's 0.3000.",
-                   3: "Added nltk.download('punkt_tab'), needed by new NLTK versions. Added doc_0.txt to doc_49.txt.",
-                   6: "googlesearch replaced with ddgs (DuckDuckGo), in the import and one line.",
-                   9: "snscrape replaced by reading tweets.csv, which is made-up sample data. Output will differ from the manual."}
-        with open(f"{out}/README.md", "w", encoding="utf-8") as f:
-            f.write(f"{theory}\n\n## Program\n```python\n{code}```\n\n## Output (from the manual)\n```\n{manual_out}\n```\n\n"
-                    f"## Conclusion\n{concl}\n\n## Manual pages\n{pages}\n\n## How to run\nNo separate compile step.\n```\n"
-                    f"python -m venv venv\nvenv\\Scripts\\activate      # Windows\nsource venv/bin/activate   # Linux / macOS\n"
-                    f"pip install -r requirements.txt\n{extra}python main.py\n```\n\n## Changes from the manual\n"
-                    f"{changed.get(n, 'Code unchanged apart from indentation.')}\n")
-        with zipfile.ZipFile(f"{ROOT}/public/files/exp{n}.zip", "w", zipfile.ZIP_DEFLATED) as z:
-            for base, _, names in os.walk(out):
-                for name in names:
-                    path = os.path.join(base, name)
-                    z.write(path, os.path.relpath(path, tmp))
-    print("built exp", n)
+    files, run = {}, []
+    for code, base in zip(re.findall(r"(?ms)^```c\n(.*?)^```", section), code_names):
+        files[f"{base}.c"] = code
+        run.append(f"gcc {base}.c -o {base} -lm\n./{base}        # Windows: {base}.exe")
+    if n in (14, 15):
+        files["commands.sh"] = "".join(re.findall(r"(?ms)^```(?:bash|text)\n((?:\$ |sudo |nmap ).*?)^```", section)) if n == 14 else "".join(re.findall(r"(?ms)^```bash\n(.*?)^```", section))
+        if n == 14: files["commands.sh"] = "nmap -T4 -F 127.0.0.1\n"
+        run.append("Install Nmap from https://nmap.org, then run the commands one by one.\nScan only machines you have permission to scan.")
+    if n == 16:
+        files["simulation.tcl"] = re.findall(r"(?ms)^```tcl\n(.*?)^```", section)[-1]
+        run.append("ns simulation.tcl")
+    tool = "gcc" if code_names else {13: "wireshark", 14: "nmap", 15: "nmap", 16: "ns2 and nam"}.get(n, "nothing to install")
+    files["requirements.txt"] = f"# System tools, not pip packages\n{tool}\n"
+    howto = "## How to run\n```\n" + "\n\n".join(run) + "\n```\n\n" if run else ""
+    files["README.md"] = f"# Experiment {n}: {name}\n\n{section.rstrip()}\n\n## Conclusion\n{conclusion}\n\n{howto}"
+    with zipfile.ZipFile(f"{ROOT}/public/files/exp{n}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for filename, text in files.items():
+            z.writestr(f"exp{n}/{filename}", text)
+    cards += (f'<li><a href="/{n}"><span class="num">{n}</span><span><strong>{html.escape(name)}</strong>'
+              f'<span class="q">{html.escape(question.replace("**", ""))}</span></span></a></li>\n')
+    print(n, sorted(files))
+
+page = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CN Lab Manual</title><style>
+:root{color-scheme:light dark;--bg:#f4f6f8;--card:#fff;--text:#17202a;--muted:#4a5563;--accent:#1d4ed8;--line:#dde2e8}
+@media(prefers-color-scheme:dark){:root{--bg:#11151a;--card:#1a2028;--text:#eef1f4;--muted:#b6bfca;--accent:#8ab0ff;--line:#2c3541}}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:2rem 1rem}
+ul{list-style:none;padding:0}
+a{color:inherit;text-decoration:none}
+li a,.pdf{display:flex;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.8rem}
+li a:hover,.pdf:hover{border-color:var(--accent)}
+.num{font-size:1.5rem;font-weight:700;color:var(--accent);min-width:2.2rem}
+strong{display:block;font-size:1.15rem}
+.q{display:block;color:var(--muted);font-size:1rem}
+</style></head><body><main>
+<h1>CN Lab Manual</h1><p>Click an experiment to download it.</p>
+<a class="pdf" href="/pdf"><strong>Download the full manual (PDF)</strong></a>
+<ul>
+""" + cards + "</ul></main></body></html>\n"
+with open(f"{ROOT}/public/index.html", "w", encoding="utf-8") as f:
+    f.write(page)
+
+body = subprocess.run(["pandoc", "-f", "gfm", "-t", "html", "-s", "--metadata", "pagetitle=CN Lab Manual", f"{ROOT}/manual.md"],
+                      capture_output=True, text=True, check=True).stdout
+style = "<style>body{font-family:sans-serif;max-width:none}pre{white-space:pre-wrap;background:#f4f4f4;padding:8px}table{border-collapse:collapse}td,th{border:1px solid #888;padding:4px}</style></head>"
+subprocess.run(["wkhtmltopdf", "-q", "--encoding", "utf-8", "-", f"{ROOT}/public/manual.pdf"],
+               input=body.replace("</head>", style), text=True, check=True)
